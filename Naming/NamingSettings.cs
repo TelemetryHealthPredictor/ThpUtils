@@ -9,5 +9,7 @@ namespace ThpUtils.Naming
         public const string SectionName = "NamingSettings";
 
         public string VariablesPath { get; set; } = string.Empty;
+
+        public string CircularVariablesPath { get; set; } = string.Empty;
     }
 }
