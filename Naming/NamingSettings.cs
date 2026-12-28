@@ -10,6 +10,6 @@ namespace ThpUtils.Naming
 
         public string VariablesPath { get; set; } = string.Empty;
 
-        public string CircularVariablesPath { get; set; } = string.Empty;
+        public string WrapAroundVariablesPath { get; set; } = string.Empty;
     }
 }
