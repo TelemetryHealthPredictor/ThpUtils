@@ -13,12 +13,28 @@ namespace ThpUtils.Naming
             NamingSettings settings = provider.GetRequiredService<IOptions<NamingSettings>>().Value;
 
             string[] variableNames = CSVReader.Load(nameof(settings.VariablesPath),
-                settings.VariablesPath, p => CSVReader.ReadStrings(p));
+                settings.VariablesPath, path => CSVReader.ReadStrings(path));
+
+            string[] wrapAroundNames = CSVReader.Load(nameof(settings.WrapAroundVariablesPath),
+                settings.WrapAroundVariablesPath, path => CSVReader.ReadStrings(path));
+
+            EnsureKnown(wrapAroundNames, variableNames);
 
             return new NamingData()
             {
-                ParameterNames = variableNames
+                ParameterNames = variableNames,
+                WrapAroundParameters = wrapAroundNames.ToHashSet()
             };
+        }
+
+        private static void EnsureKnown(string[] wrapAroundNames, string[] variableNames)
+        {
+            string[] unknownNames = wrapAroundNames.Except(variableNames).ToArray();
+
+            if (unknownNames.Length > 0)
+                throw new InvalidDataException(
+                    $"{nameof(NamingSettings.WrapAroundVariablesPath)}: not in {nameof(NamingSettings.VariablesPath)}: " +
+                    $"{string.Join(", ", unknownNames)}.");
         }
     }
 }

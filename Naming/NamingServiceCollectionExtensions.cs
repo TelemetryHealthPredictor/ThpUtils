@@ -15,6 +15,9 @@ namespace ThpUtils.Naming
                 .Validate(
                     s => !string.IsNullOrWhiteSpace(s.VariablesPath),
                     $"{NamingSettings.SectionName}:{nameof(NamingSettings.VariablesPath)} is required.")
+                .Validate(
+                    s => !string.IsNullOrWhiteSpace(s.WrapAroundVariablesPath),
+                    $"{NamingSettings.SectionName}:{nameof(NamingSettings.WrapAroundVariablesPath)} is required.")
                 .ValidateOnStart();
 
             services.AddSingleton<NamingData>(NamingDataBuilder.Build);
